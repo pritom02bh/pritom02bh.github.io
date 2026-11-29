@@ -3,581 +3,333 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pritom Bhowmik — AI Security Researcher</title>
-<meta name="description" content="Pritom Bhowmik researches trustworthy AI agents and adversarial machine learning: memory and retrieval poisoning in LLM agents, the security–utility cost of defenses, and trust between agents in multi-agent systems.">
+<title>Pritom Bhowmik</title>
+<meta name="description" content="Pritom Bhowmik is a researcher in trustworthy AI agents and adversarial machine learning, working on memory poisoning in LLM agents, the cost of defenses, and trust between agents.">
 <meta name="author" content="Pritom Bhowmik">
-<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pritom Bhowmik — AI Security Researcher">
-<meta property="og:description" content="Research on trustworthy AI agents and adversarial machine learning: memory poisoning in LLM agents, the cost of defenses, and trust between agents.">
+<meta property="og:title" content="Pritom Bhowmik">
+<meta property="og:description" content="Researcher in trustworthy AI agents and adversarial machine learning.">
 <meta property="og:url" content="https://pritom02bh.github.io/">
 <meta property="og:image" content="https://pritom02bh.github.io/assets/img/profile.png">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a8a'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' fill='%23ffffff' text-anchor='middle'%3EPB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235b45d6'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EPB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root {
   --bg: #ffffff;
-  --soft: #f7f8fa;
-  --line: #e5e7eb;
-  --line-2: #d1d5db;
-  --text: #0b1220;
-  --body: #1f2937;
-  --muted: #374151;
-  --dim: #4b5563;
-  --accent: #1e40af;
-  --accent-soft: #eef2ff;
-  --good: #047857;
-  --cost: #b45309;
-  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text: #1f2328;
+  --head: #111111;
+  --muted: #5d6470;
+  --line: #e3e5e8;
+  --accent: #5b45d6;
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121417; --text: #d6d9de; --head: #f2f3f5; --muted: #9ba2ad; --line: #2b2f36; --accent: #a796f7; }
+}
+:root[data-theme="dark"] { --bg: #121417; --text: #d6d9de; --head: #f2f3f5; --muted: #9ba2ad; --line: #2b2f36; --accent: #a796f7; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--body);
-  font: 400 17px/1.7 var(--sans);
-  letter-spacing: -.003em;
-  border-top: 4px solid transparent;
-  border-image: linear-gradient(90deg, #0f766e, #1e40af 50%, #6d28d9) 1;
+  color: var(--text);
+  font: 400 16px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-h1, h2 { font-family: var(--serif); color: var(--text); font-weight: 500; margin: 0; letter-spacing: -.02em; line-height: 1.15; }
-h3 { font-family: var(--sans); color: var(--text); font-weight: 600; font-size: 1.02rem; margin: 0; letter-spacing: -.01em; line-height: 1.4; }
-p { margin: 0 0 .9rem; text-wrap: pretty; }
-strong, b { color: var(--text); font-weight: 600; }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-.wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: #fff; padding: 8px 12px; border-radius: 6px; z-index: 100; }
-.skip:focus { left: 8px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3 { color: var(--head); line-height: 1.25; margin: 0; letter-spacing: -.015em; }
+h1 { font-size: 2.1rem; font-weight: 700; margin-bottom: 1.6rem; }
+h2 { font-size: 1.5rem; font-weight: 700; margin: 2.2rem 0 .8rem; }
+p { margin: 0 0 1rem; }
+b, strong { color: var(--head); font-weight: 600; }
+ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
 
-/* Nav */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 54px; gap: 16px; }
-.brand { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; color: var(--text); white-space: nowrap; letter-spacing: -.02em; }
-.brand:hover { text-decoration: none; }
-.nav ul { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
-.nav ul::-webkit-scrollbar { display: none; }
-.nav li a { color: var(--muted); font-size: .92rem; font-weight: 500; white-space: nowrap; }
-.nav li a:hover { color: var(--accent); text-decoration: none; }
+.page { max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 64px; }
 
-/* Intro */
-.intro { padding: 52px 0 8px; }
-.intro .grid { display: grid; grid-template-columns: 1fr 230px; gap: 40px; align-items: start; }
-.intro h1 { font-size: clamp(2.4rem, 5.4vw, 3.3rem); }
-.role { font-size: 1.05rem; color: var(--muted); margin: 8px 0 18px; }
-.role span { color: var(--line-2); margin: 0 6px; }
-.statement { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.38rem); line-height: 1.5; color: var(--text); margin: 0 0 20px; letter-spacing: -.01em; }
-.statement em { font-style: italic; color: var(--accent); }
-.links { font-size: .97rem; line-height: 2; }
-.links a { font-weight: 500; }
-.links .sep { color: var(--line-2); margin: 0 9px; }
-.links .mail { font-family: var(--mono); font-size: .9rem; color: var(--text); }
-.photo { width: 230px; height: 230px; object-fit: cover; border-radius: 8px; display: block; border: 1px solid var(--line); }
+/* Sidebar */
+.side { position: sticky; top: 0; align-self: start; padding-top: 88px; text-align: center; }
+.avatar { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; }
+.side .name { font-size: 2rem; font-weight: 700; color: var(--head); letter-spacing: -.02em; line-height: 1.2; margin: 0 0 8px; }
+.aff { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .95rem; margin: 0 0 10px; }
+.bio { color: var(--muted); font-size: .93rem; line-height: 1.6; margin: 4px auto 18px; max-width: 290px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bio .role { display: block; color: var(--head); font-weight: 600; font-size: .94rem; white-space: nowrap; margin-bottom: 6px; }
+.bio .focus { display: block; line-height: 1.7; }
+.icons { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.icons li { margin: 0; }
+.icons a { color: var(--muted); display: flex; align-items: center; gap: 10px; font-size: .95rem; padding: 3px 0; }
+.icons svg.i { width: 19px; height: 19px; }
+.icons a:hover { color: var(--accent); }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.aff svg.i { width: 19px; height: 19px; }
 
-/* At a glance */
-.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 36px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.glance > div { padding: 18px 20px 18px 0; }
-.glance > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-.glance .lab { font: 500 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
-.glance h3 { margin: 8px 0 2px; }
-.glance .org { color: var(--body); font-size: .95rem; }
-.glance .dt { font: .8rem/1.7 var(--mono); color: var(--dim); }
-.glance p { font-size: .9rem; color: var(--muted); margin: 6px 0 0; line-height: 1.55; }
+/* Tabs */
+.tabs { display: flex; gap: 26px; padding: 18px 0 0; margin: 0 0 44px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { color: var(--muted); font-weight: 500; font-size: 1.05rem; padding-bottom: 4px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tabs a:hover { color: var(--head); text-decoration: none; }
 
-/* Sections */
-section { padding: 44px 0 8px; }
-.sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.sh h2 { font-size: 1.75rem; }
-.sh .n { font: 500 .8rem/1 var(--mono); color: var(--dim); }
+.tab { scroll-margin-top: 120px; }
+@supports selector(:has(*)) {
+  .tab { display: none; }
+  .tab:target, main:not(:has(.tab:target)) #about { display: block; }
+  body:not(:has(.tab:target)) .tabs a[href="#about"],
+  body:has(#about:target) .tabs a[href="#about"],
+  body:has(#publications:target) .tabs a[href="#publications"],
+  body:has(#experience:target) .tabs a[href="#experience"],
+  body:has(#teaching:target) .tabs a[href="#teaching"] { color: var(--accent); border-bottom-color: var(--accent); }
+}
 
-/* Research */
-.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 6px 0 18px; }
-.theme { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; }
-.theme:nth-child(2) { border-left-color: #6d28d9; }
-.theme p { margin: 6px 0 6px; color: var(--body); }
-.theme .rel { font-size: .9rem; }
-.interests { color: var(--muted); font-size: .97rem; }
-.interests b { color: var(--text); }
+.interests b { white-space: nowrap; }
+.work { padding-left: 1.1rem; }
+a b { color: inherit; }
+.work li { margin-bottom: .6rem; }
+.note { font-style: italic; border-top: 1px solid var(--line); padding-top: 28px; margin-top: 36px; }
 
 /* Publications */
-.pg { font: 500 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--dim); margin: 22px 0 6px; }
-.pg:first-of-type { margin-top: 4px; }
-.pubs li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pubs { list-style: none; padding: 0; margin: 0; }
+.pubs li { padding: 0 0 22px; margin: 0 0 22px; border-bottom: 1px solid var(--line); }
 .pubs li:last-child { border-bottom: 0; }
-.pubs .yr { font: 500 .88rem/1.7 var(--mono); color: var(--dim); }
-.pubs .sel { background: linear-gradient(90deg, var(--accent-soft), transparent 85%); margin: 0 -14px; padding: 14px; border-radius: 6px; border-bottom-color: transparent; }
-.pubs .sel .yr { color: var(--accent); }
-.pubs .ti { font-weight: 600; color: var(--text); line-height: 1.45; }
-.pubs .au { color: var(--body); font-size: .95rem; }
-.pubs .ve { font-style: italic; color: var(--muted); font-size: .95rem; }
-.pubs .st { font: 500 .74rem/1 var(--mono); font-style: normal; color: var(--cost); background: #fff7ed; border: 1px solid #fed7aa; padding: 3px 6px; border-radius: 4px; margin-left: 4px; white-space: nowrap; }
-.pubs .ln { font-size: .9rem; margin-top: 3px; }
-.pubs .ln a { margin-right: 10px; font-weight: 500; }
+.pubs .t { font-weight: 600; color: var(--head); margin: 0 0 3px; line-height: 1.45; }
+.pubs .a, .pubs .v { margin: 0; }
+.pubs .v { color: var(--muted); }
+.pubs .l { margin: 6px 0 0; font-size: .92rem; }
+.pubs .l a { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 1px 9px; margin-right: 6px; color: var(--text); }
+.pubs .l a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-/* Current work */
-.paper-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--text); line-height: 1.3; letter-spacing: -.015em; margin: 0 0 6px; }
-.meta { font-size: .92rem; color: var(--muted); margin-bottom: 14px; }
-figure { margin: 22px 0; padding: 22px 22px 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
-figcaption { font-size: .88rem; color: var(--muted); margin-top: 14px; line-height: 1.55; }
-figcaption b { color: var(--text); }
-.pipe { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; }
-.node { background: #fff; border: 1px solid var(--line-2); border-radius: 6px; padding: 12px 10px; text-align: center; font-weight: 600; color: var(--text); font-size: .92rem; line-height: 1.3; }
-.node small { display: block; font: 400 .74rem/1.4 var(--mono); color: var(--dim); margin-top: 3px; }
-.node.mem { border-color: #fca5a5; }
-.node.mem small { color: #b91c1c; }
-.gate { text-align: center; padding: 0 10px; min-width: 150px; }
-.gate .g { font: 500 .72rem/1.3 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
-.gate .arr { position: relative; height: 2px; background: var(--good); margin: 8px 0; }
-.gate .arr::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--good); }
-.gate .r { font: 500 .78rem/1.3 var(--mono); color: var(--good); }
-.gate.c .arr { background: var(--cost); }
-.gate.c .arr::after { border-left-color: var(--cost); }
-.gate.c .r { color: var(--cost); }
+/* Compact publication list */
+.pubs li { padding: 0 0 15px; margin: 0 0 15px; line-height: 1.55; }
+.pubs .t { margin: 0 0 2px; }
+.pubs .a, .pubs .v { display: inline; }
+.pubs .a::after { content: " · "; color: var(--muted); font-weight: 400; }
+.pubs .l { margin: 5px 0 0; font-size: .84rem; }
+.pubs .l a { padding: 0 8px; margin-right: 5px; line-height: 1.7; }
+#publications h1 { margin-bottom: 1.2rem; }
 
-table { width: 100%; border-collapse: collapse; font-size: .94rem; margin: 6px 0 16px; }
-caption { text-align: left; font-size: .88rem; color: var(--muted); padding-bottom: 8px; }
-caption b { color: var(--text); }
-th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-thead th { font: 500 .74rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); border-bottom: 1.5px solid var(--text); }
-tbody tr:last-child td { border-bottom: 1.5px solid var(--text); }
-td.num { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
-td.good { color: var(--good); } td.bad { color: var(--cost); }
+/* Experience / teaching entries */
+.tab h2 { font-size: 1.25rem; margin: 2rem 0 1rem; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.tab h1 + h2 { margin-top: 0; }
+.entry { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; margin: 0 0 22px; }
+.entry .when { color: var(--muted); font-size: .92rem; padding-top: 2px; white-space: nowrap; }
+.entry h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 2px; }
+.entry .org { color: var(--muted); font-style: italic; margin: 0 0 6px; font-size: .95rem; }
+.entry ul { margin: 0; padding-left: 1.1rem; }
+.entry li { margin-bottom: .3rem; line-height: 1.6; }
+.entry p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .entry { grid-template-columns: 1fr; gap: 2px; } }
 
-.setup { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 18px; }
-.setup div { padding: 12px 16px; }
-.setup > div + div { border-left: 1px solid var(--line); }
-.setup .k { font: 500 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--dim); padding: 0; }
-.setup .v { font-family: var(--serif); font-size: 1.35rem; color: var(--text); margin-top: 6px; line-height: 1.1; padding: 0; }
-.setup .d { font-size: .84rem; color: var(--muted); margin-top: 3px; padding: 0; }
-.methods { font-size: .93rem; color: var(--muted); }
-.btnrow { margin: 14px 0 0; font-size: .95rem; }
-.btnrow a { display: inline-block; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; margin: 0 8px 8px 0; font-weight: 500; }
-.btnrow a:hover { background: var(--accent); color: #fff; text-decoration: none; }
-
-.sub { margin-top: 28px; }
-.sub h3 { font-size: 1.08rem; margin-bottom: 6px; }
-.qs { list-style: decimal; padding-left: 22px; color: var(--body); }
-.qs li { padding: 2px 0; }
-
-/* Experience */
-.prior h3 { font-size: 1.08rem; }
-.prior p { margin-bottom: 8px; }
-.kv { font-size: .93rem; color: var(--muted); margin-bottom: 22px; }
-.kv b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
-.tl li { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.tl li:last-child { border-bottom: 0; }
-.tl .d { font: .85rem/1.7 var(--mono); color: var(--dim); }
-.tl .o { color: var(--muted); font-size: .94rem; }
-
-footer { margin-top: 48px; border-top: 1px solid var(--line); padding: 20px 0 36px; font-size: .88rem; color: var(--dim); }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-/* Responsive */
-@media (max-width: 760px) {
-  body { font-size: 16px; }
-  .wrap { padding: 0 16px; }
-  .brand { display: none; }
-  .nav ul { gap: 18px; }
-  .intro { padding-top: 30px; }
-  .intro .grid { grid-template-columns: 1fr; gap: 18px; }
-  .photo { width: 150px; height: 150px; order: -1; }
-  .glance { grid-template-columns: 1fr; }
-  .glance > div, .glance > div + div { padding: 14px 0; border-left: 0; }
-  .glance > div + div { border-top: 1px solid var(--line); }
-  .themes { grid-template-columns: 1fr; gap: 18px; }
-  .pubs li { grid-template-columns: 1fr; gap: 2px; }
-  .pipe { grid-template-columns: 1fr; }
-  .gate { min-width: 0; padding: 6px 0; }
-  .gate .arr { width: 2px; height: 16px; margin: 6px auto; }
-  .gate .arr::after { right: -4px; top: auto; bottom: -8px; border: 5px solid transparent; border-top: 7px solid var(--good); }
-  .gate.c .arr::after { border-top-color: var(--cost); border-left-color: transparent; }
-  .setup { grid-template-columns: 1fr; }
-  .setup > div + div { border-left: 0; border-top: 1px solid var(--line); }
-  .tl li { grid-template-columns: 1fr; gap: 0; }
-  th, td { padding-right: 8px; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 110px; padding: 26px 0 48px; color: var(--muted); font-size: .88rem; }
+footer .r { display: flex; align-items: center; gap: 14px; }
+.theme { background: none; border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); cursor: pointer; padding: 0; }
+.theme:hover { color: var(--accent); }
+.theme svg.i { width: 17px; height: 17px; }
+.theme .sun { display: none; }
+:root[data-theme="dark"] .theme .sun { display: block; }
+:root[data-theme="dark"] .theme .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .sun { display: block; }
+  :root:not([data-theme="light"]) .theme .moon { display: none; }
 }
 
-/* ---------- Refinements ---------- */
-body {
-  background:
-    radial-gradient(900px 420px at 88% -60px, rgba(109,40,217,.07), transparent 70%),
-    radial-gradient(800px 420px at 8% 0, rgba(15,118,110,.07), transparent 70%),
-    radial-gradient(1000px 500px at 50% 100%, rgba(30,64,175,.05), transparent 70%),
-    #fff;
-  background-repeat: no-repeat;
-  min-height: 100vh;
+@media (max-width: 880px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 18px; }
+  .col, main, .tab { min-width: 0; }
+  .bio .role { white-space: normal; }
+  .entry .when { white-space: normal; }
+  .tabs { gap: 10px 20px; flex-wrap: wrap; overflow: visible; }
+  .tabs a { font-size: 1rem; }
+  footer { margin-top: 60px; }
+  .pubs .t, .entry h3, .entry .org { overflow-wrap: anywhere; }
+  .side { position: static; padding-top: 36px; }
+  .tabs { margin: 28px 0 32px; border-bottom: 1px solid var(--line); padding-top: 0; }
+  h1 { font-size: 1.8rem; }
 }
-.nav { background: rgba(255,255,255,.8); }
-.glance { background: rgba(255,255,255,.6); }
-.lead { font-size: 1.05rem; color: var(--body); max-width: 72ch; margin: 0; }
-section { padding-top: 40px; }
-.pubs li { padding: 13px 0; }
-.cw { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.cw article { background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
-.cw .tag { font: 500 .76rem/1.4 var(--mono); color: var(--dim); margin: 0 0 6px; }
-.cw h3 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; letter-spacing: -.015em; margin-bottom: 8px; }
-.pts { list-style: none; padding: 0; }
-.pts li { position: relative; padding: 3px 0 3px 16px; font-size: .96rem; line-height: 1.55; }
-.pts li::before { content: ""; position: absolute; left: 0; top: .78em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.pts b.good { color: var(--good); } .pts b.bad { color: var(--cost); }
-.cw .ln { font-size: .9rem; margin: 10px 0 0; }
-.cw .ln a { margin-right: 10px; font-weight: 500; }
-.tl { margin-bottom: 8px; }
-@media (max-width: 760px) { .cw { grid-template-columns: 1fr; } }
-.statement { font-family: var(--sans); font-size: 1rem; line-height: 1.7; color: var(--body); letter-spacing: -.003em; max-width: 60ch; margin: 0 0 16px; }
-.hon { line-height: 2.1; margin-top: 8px; }
-.hon span { font-size: .86rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 4px; }
-.glance { grid-template-columns: 1fr 1fr; }
-.hon span { white-space: nowrap; }
-@media (max-width: 760px) { .glance { grid-template-columns: 1fr; } }
-.areas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; margin: 0 0 18px; max-width: 62ch; }
-.areas .al { font-weight: 600; color: var(--text); font-size: .95rem; margin-right: 4px; }
-.areas .kw { font-size: .86rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 1px solid #dbe3fb; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-/* Header gradient band */
-.intro {
-  padding-bottom: 36px;
-  background:
-    radial-gradient(520px 300px at 85% 10%, rgba(124,58,237,.10), transparent 70%),
-    radial-gradient(560px 320px at 10% 0%, rgba(13,148,136,.10), transparent 70%),
-    radial-gradient(700px 300px at 50% 100%, rgba(37,99,235,.06), transparent 70%),
-    linear-gradient(180deg, #f6f9ff 0%, #fbfaff 70%, #ffffff 100%);
-  border-bottom: 1px solid var(--line);
-}
-.intro .glance { background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; box-shadow: 0 6px 24px -14px rgba(30,64,175,.18); }
-.photo { box-shadow: 0 10px 30px -12px rgba(30,64,175,.35); }
-@media (max-width: 760px) { .intro .glance { padding: 0 16px; } }
-/* Experience */
-.xp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.xcol { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; box-shadow: 0 4px 18px -12px rgba(30,64,175,.18); }
-.xh { font: 500 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.xl li { position: relative; padding: 14px 0 14px 18px; border-bottom: 1px solid var(--line); }
-.xl li:last-child { border-bottom: 0; padding-bottom: 2px; }
-.xl li::before { content: ""; position: absolute; left: 0; top: 22px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.xt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.xt b { font-size: 1rem; }
-.xd { font: .8rem/1.4 var(--mono); color: var(--dim); white-space: nowrap; }
-.xo { color: var(--muted); font-size: .94rem; margin-top: 2px; }
-.xs { color: var(--muted); font-size: .9rem; margin-top: 6px; line-height: 1.55; }
-.edu { max-width: 640px; }
-.edu li { padding-top: 12px; padding-bottom: 12px; }
-.edu li::before { top: 20px; }
-.xt { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
-.xd { font-size: .78rem; color: var(--accent); }
-.xl li::before { top: 40px; }
-.edu li::before { top: 38px; }
-.edu.xp { max-width: none; }
-.edu.xp li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px 16px 36px; box-shadow: 0 4px 18px -12px rgba(30,64,175,.18); }
-.edu.xp li:last-child { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.edu.xp li::before { left: 20px; top: 40px; }
-@media (max-width: 760px) { .xp { grid-template-columns: 1fr; } .xcol { padding: 14px 16px; } }
-/* Full-page gradient */
-html { background: #f7f9fe; }
-body {
-  background:
-    radial-gradient(900px 600px at 100% 0%, rgba(124,58,237,.10), transparent 65%),
-    radial-gradient(900px 600px at 0% 20%, rgba(13,148,136,.09), transparent 65%),
-    radial-gradient(1000px 700px at 100% 75%, rgba(37,99,235,.08), transparent 65%),
-    radial-gradient(900px 600px at 0% 100%, rgba(124,58,237,.07), transparent 65%),
-    linear-gradient(180deg, #f5f8ff 0%, #f9f8ff 50%, #f4f8fd 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-.intro { background: transparent; border-bottom: 1px solid rgba(15,23,42,.06); }
-.nav { background: rgba(247,249,254,.82); }
-.pubs { background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px; }
-.lead { background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; max-width: none; }
-footer { background: transparent; }
-/* Header neural-network animation */
-.intro > .wrap { position: relative; z-index: 1; }
-.net { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-.intro, main, footer { position: relative; z-index: 1; }
-.pubs, .lead, .xcol, .cw article, .edu.xp li { background: rgba(255,255,255,.88); }
-.intro h1, .intro .role, .intro .areas, .intro .links, .intro .photo { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
-.intro .role { animation-delay: .08s; } .intro .areas { animation-delay: .16s; } .intro .links { animation-delay: .24s; } .intro .photo { animation-delay: .12s; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .intro * { animation: none !important; } }
 @media print {
-  .net { display: none; }
-  body { border: 0; font-size: 10pt; background: #fff !important; }
-  .nav, .skip, .btnrow { display: none; }
-  a { color: #000; }
-  section { padding-top: 16px; }
-  figure, table, .pubs li, .glance { break-inside: avoid; }
+  .tabs, .theme, .icons { display: none !important; }
+  .tab { display: block !important; }
+  .page { display: block; }
+  .side { position: static; padding-top: 0; }
+  .avatar { width: 100px; height: 100px; }
 }
 </style>
 </head>
 <body>
-<canvas class="net" aria-hidden="true"></canvas>
-<a class="skip" href="#main">Skip to content</a>
+<div class="page">
 
-<nav class="nav" aria-label="Primary">
-  <div class="wrap">
-    <a class="brand" href="#top">Pritom Bhowmik</a>
-    <ul>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#current-work">Current Research</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="assets/resume/Resume.pdf">CV</a></li>
+<aside class="side">
+  <img class="avatar" src="assets/img/profile.png" alt="Pritom Bhowmik" width="168" height="168">
+  <p class="name">Pritom Bhowmik</p>
+  <p class="aff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9.5 21v-6M14.5 21v-6M12 3l9 5H3z"/></svg>Montclair State University</p>
+  <p class="bio"><span class="role">AI Security Researcher &amp; CS Instructor</span></p>
+  <ul class="icons">
+    <li><a href="mailto:bhowmikp1@montclair.edu" title="bhowmikp1@montclair.edu"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>bhowmikp1@montclair.edu</span></a></li>
+    <li><a href="mailto:bhowmik01dev@gmail.com" title="bhowmik01dev@gmail.com"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>bhowmik01dev@gmail.com</span></a></li>
+    <li><a href="https://scholar.google.com/citations?hl=en&amp;user=rEI6U-EAAAAJ" title="Google Scholar"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9.5 12 4l10 5.5L12 15z"/><path d="M6 11.7V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.3"/></svg><span>Google Scholar</span></a></li>
+    <li><a href="https://github.com/pritom02bh" title="GitHub"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a></li>
+    <li><a href="https://linkedin.com/in/bhowmikpritom" title="LinkedIn"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a></li>
+    <li><a href="https://orcid.org/0000-0003-4585-6024" title="ORCID"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.2v.01M8.5 10.8v5.7M11.5 7.8v8.7h2a4.35 4.35 0 0 0 0-8.7z"/></svg><span>ORCID</span></a></li>
+    <li><a href="assets/resume/Resume.pdf" title="CV (PDF)"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>CV (PDF)</span></a></li>
+  </ul>
+</aside>
+
+<div class="col">
+  <nav class="tabs" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Research Experience</a>
+    <a href="#teaching">Teaching</a>
+    <a href="assets/resume/Resume.pdf">CV</a>
+  </nav>
+
+  <main>
+
+  <section class="tab" id="about">
+    <h1>About Me</h1>
+    <p>I am a researcher working on trustworthy AI agents and adversarial machine learning, in collaboration with <b>Dr. Hao Liu</b> at <b>Montclair State University</b>.</p>
+
+    <h2>Research Interests</h2>
+    <p class="interests">My research focus includes: <b>Trustworthy AI Agents</b>, <b>Adversarial Machine Learning</b>, <b>Memory Poisoning</b>, <b>Multi-Agent Trust</b>, <b>LLM Privacy</b>, and <b>Human–AI Interaction</b>.</p>
+
+    <h2>Current Work</h2>
+    <ul class="work">
+      <li><a href="https://arxiv.org/abs/2609.22818"><b>The Price of Safety</b></a> measures what memory-poisoning defenses cost on benign traffic. A read-time reranker withheld memory from 14.9% of questions.</li>
+      <li><b>Outcome-Bound Trust</b>, with Hao Liu, limits what an agent risks on a counterparty to the promises it has already kept. It cut losses from lying agents by 82 to 98%.</li>
+      <li><b>LLM privacy in Bengali</b> tests whether attribute inference and anonymization transfer to Romanized and code-mixed text.</li>
     </ul>
-  </div>
-</nav>
 
-<header class="intro" id="top">
-  <div class="wrap">
-    <div class="grid" id="about">
-      <div>
-        <h1>Pritom Bhowmik</h1>
-        <p class="role">AI Security Researcher<span>/</span>Trustworthy AI Agents &amp; Adversarial ML</p>
-        <p class="areas"><span class="al">Research Area:</span>
-          <span class="kw">Trustworthy AI Agents</span><span class="kw">Adversarial Machine Learning</span><span class="kw">Memory &amp; Retrieval Poisoning</span><span class="kw">Security–Utility Cost of Defenses</span><span class="kw">Multi-Agent Trust</span><span class="kw">Human–AI Interaction</span></p>
-        <p class="links" id="contact">
-          <a class="mail" href="mailto:bhowmik01dev@gmail.com">bhowmik01dev@gmail.com</a><br>
-          <a href="assets/resume/Resume.pdf">CV</a><span class="sep">/</span><a href="https://scholar.google.com/citations?hl=en&amp;user=rEI6U-EAAAAJ">Google Scholar</a><span class="sep">/</span><a href="https://github.com/pritom02bh">GitHub</a><span class="sep">/</span><a href="https://linkedin.com/in/bhowmikpritom">LinkedIn</a><span class="sep">/</span><a href="https://orcid.org/0000-0003-4585-6024">ORCID</a>
-        </p>
-      </div>
-      <img class="photo" src="assets/img/profile.png" alt="Portrait of Pritom Bhowmik" width="230" height="230">
-    </div>
+    <h2>Background</h2>
+    <ul class="work">
+      <li>M.S. in Data Science, Montclair State University, 2025</li>
+      <li>Built a six-agent RAG system in Dr. Liu’s Data Science Lab</li>
+      <li>CS Instructor, Monroe University, 2025–26</li>
+    </ul>
 
-  </div>
-</header>
+  </section>
 
-<main id="main">
-
-<section id="research" aria-labelledby="research-h">
-  <div class="wrap">
-    <div class="sh"><span class="n">01</span><h2 id="research-h">Research</h2></div>
-    <p class="lead">I work on trustworthy AI agents and adversarial machine learning. My current research asks what it costs to defend an agent’s memory against poisoning, and how agents in multi-agent systems can trust the memory they share. I am also interested in human–AI interaction.</p>
-  </div>
-</section>
-
-<section id="publications" aria-labelledby="pubs-h">
-  <div class="wrap">
-    <div class="sh"><span class="n">02</span><h2 id="pubs-h">Publications</h2></div>
-
-    <ol class="pubs">
-      <li id="pub-price-of-safety">
-        <div class="yr">2026</div>
-        <div>
-          <div class="ti">The Price of Safety: Benign-Case Utility and Token Overhead of Memory-Poisoning Defenses in LLM Agents</div>
-          <div class="au"><b>Pritom Bhowmik</b></div>
-          <div class="ve">arXiv:2609.22818 [cs.CR], 2026. Submitted, Workshop on Agentic Engineering (AGENT) at ICSE 2027.</div>
-          <div class="ln"><a href="https://arxiv.org/pdf/2609.22818">[PDF]</a><a href="https://arxiv.org/abs/2609.22818">[arXiv]</a><!-- [ADD: Code URL] --></div>
-        </div>
-      </li>
-      <li id="pub-outcome-bound-trust">
-        <div class="yr">2026</div>
-        <div>
-          <div class="ti">Outcome-Bound Trust: Falsifiable Claims as a Security Primitive for Memory in Agent-to-Agent AI Systems</div>
-          <div class="au"><b>Pritom Bhowmik</b> and Hao Liu</div>
-          <div class="ve">To be submitted, Workshop on Trustworthy Evolution of AI Agents at AAAI 2027.</div>
-          <!-- [ADD: Code URL] The CV lists code for this paper. Add: <div class="ln"><a href="...">[Code]</a></div> -->
-        </div>
-      </li>
-      <li id="pub-ml-production">
-        <div class="yr">2022</div>
-        <div>
-          <div class="ti">Machine Learning in Production: From Experimented ML Model to System</div>
-          <div class="au"><b>Pritom Bhowmik</b></div>
-          <div class="ve">ScienceOpen Preprints, 2022.</div>
-          <div class="ln"><a href="https://www.opastpublishers.com/open-access-articles/machine-learning-in-production-from-experimented-ml-model-to-system.pdf">[PDF]</a><a href="https://doi.org/10.14293/S2199-1006.1.SOR-.PPKHXND.v1">[DOI]</a></div>
-        </div>
-      </li>
-      <li id="pub-adversarial-cv">
-        <div class="yr">2021</div>
-        <div>
-          <div class="ti">Vulnerability of Neural Networks to Adversarial Attack and Defenses in Computer Vision</div>
-          <div class="au"><b>Pritom Bhowmik</b></div>
-          <div class="ve">IEEE Computer Society, Bangladesh Chapter, 2021. Abstract.</div>
-        </div>
-      </li>
-      <li id="pub-ann-basics">
-        <div class="yr">2019</div>
-        <div>
-          <div class="ti">Research Study on Basic Understanding of Artificial Neural Networks</div>
-          <div class="au"><b>Pritom Bhowmik</b></div>
-          <div class="ve">Global Journal of Computer Science and Technology: D Neural &amp; Artificial Intelligence, 19(4), pp. 5–7, 2019.</div>
-          <div class="ln"><a href="https://globaljournals.org/GJCST_Volume19/E-Journal_GJCST_(D)_Vol_19_Issue_4.pdf">[PDF]</a><a href="https://computerresearch.org/index.php/computer/article/view/1885">[Paper]</a></div>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section id="experience" aria-labelledby="exp-h">
-  <div class="wrap">
-    <div class="sh"><span class="n">03</span><h2 id="exp-h">Research &amp; Teaching Experience</h2></div>
-    <div class="xp">
-      <div class="xcol">
-        <h3 class="xh">Research</h3>
-        <ul class="xl">
-          <li>
-            <div class="xt"><b>Researcher, AI Security</b><span class="xd">Sep 2025 – Present</span></div>
-            <div class="xo">Memory Security in LLM Agent Systems</div>
-            <div class="xs">What defending agent memory costs, and how agents can trust memory they share.</div>
-          </li>
-          <li>
-            <div class="xt"><b>Graduate Researcher, Data Science Lab</b><span class="xd">Jan 2024 – May 2025</span></div>
-            <div class="xo">Montclair State University · Advisor: Dr. Hao Liu</div>
-            <div class="xs">Multi-agent RAG for pharmaceutical supply-chain decisions: query routing across retrieval, analytics, and web-search agents; retrieval accuracy 72% → 97%, latency 3.2 min → 12 s.</div>
-          </li>
-        </ul>
-      </div>
-      <div class="xcol" id="teaching">
-        <h3 class="xh">Teaching</h3>
-        <ul class="xl">
-          <li>
-            <div class="xt"><b>Adjunct Instructor, Computer Science</b><span class="xd">Sep 2025 – Jul 2026</span></div>
-            <div class="xo">Monroe University, New Rochelle, NY</div>
-            <div class="xs">Programming Logic, Python, Database Systems, and Data Science (undergraduate and graduate). Designed Python, C++, and SQL labs for 100+ students per semester.</div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="current-work" aria-labelledby="cw-h">
-  <div class="wrap">
-    <div class="sh"><span class="n">04</span><h2 id="cw-h">Current Research</h2></div>
-    <div class="cw">
-      <article>
-        <p class="tag">2026 · Submitted, AGENT @ ICSE 2027</p>
-        <h3>The Price of Safety</h3>
-        <ul class="pts">
-          <li>Measures what memory-poisoning defenses cost an LLM agent on attack-free traffic, on the LoCoMo benchmark.</li>
-          <li>Write-time defenses: <b class="good">no detectable utility cost</b>.</li>
-          <li>Read-time reranker: <b class="bad">−4.4 points</b> accuracy; wrongly flags <b class="bad">9.9%</b> of retrieved memories, removing memory from <b class="bad">45%</b> of answers.</li>
-        </ul>
-        <p class="ln"><a href="https://arxiv.org/pdf/2609.22818">[PDF]</a><a href="https://arxiv.org/abs/2609.22818">[arXiv]</a></p>
-      </article>
-      <article>
-        <p class="tag">With Hao Liu · To be submitted, AAAI 2027 workshop</p>
-        <h3>Outcome-Bound Trust</h3>
-        <ul class="pts">
-          <li>Turns agent messages into checkable claims, and caps what an agent commits to each counterparty by the claims it has already honored.</li>
-          <li>In a supply-chain simulation: cut losses from lying agents by <b class="good">98.1%</b> at a <b class="bad">5.43%</b> utility cost.</li>
-          <li>Safety invariants model-checked in TLA+.</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-<section id="education" aria-labelledby="edu-h">
-  <div class="wrap">
-    <div class="sh"><span class="n">05</span><h2 id="edu-h">Education</h2></div>
-    <ul class="xl edu xp">
+  <section class="tab" id="publications">
+    <h1>Publications</h1>
+    <ul class="pubs">
       <li>
-        <div class="xt"><b>M.S., Data Science</b><span class="xd">May 2025</span></div>
-        <div class="xo">Montclair State University</div>
-        <p class="hon"><span>GPA 3.97 / 4.00</span><br><span>Alpha Epsilon Lambda Honor Society</span></p>
+        <p class="t">The Price of Safety: Benign-Case Utility and Token Overhead of Memory-Poisoning Defenses in LLM Agents</p>
+        <p class="a"><b>Pritom Bhowmik</b></p>
+        <p class="v">Under review, Workshop on Agentic Engineering (AGENT) at ICSE 2027. arXiv:2609.22818, 2026.</p>
+        <p class="l"><a href="https://arxiv.org/pdf/2609.22818">PDF</a><a href="https://arxiv.org/abs/2609.22818">arXiv</a><a href="https://github.com/pritom02bh/memdefense">Code</a></p>
       </li>
       <li>
-        <div class="xt"><b>B.Tech., Computer Science</b><span class="xd">Jul 2020</span></div>
-        <div class="xo">Institute of Engineering and Management, Kolkata</div>
+        <p class="t">Outcome-Bound Trust: Falsifiable Claims as a Security Primitive for Memory in Agent-to-Agent AI Systems</p>
+        <p class="a"><b>Pritom Bhowmik</b> and Hao Liu</p>
+        <p class="v">Under review, Workshop on Loyal Agents at AAAI 2027.</p>
+        <p class="l"><a href="https://github.com/pritom02bh/outcome-bound-trust">Code</a></p>
+      </li>
+      <li>
+        <p class="t">Do LLM Attribute Inference and Anonymization Transfer to Romanized and Code-Mixed Bengali?</p>
+        <p class="a"><b>Pritom Bhowmik</b></p>
+        <p class="v">In progress. Target: Workshop on Bangla Language Processing (BLP) at NAACL 2027.</p>
+      </li>
+      <li>
+        <p class="t">Machine Learning in Production: From Experimented ML Model to System</p>
+        <p class="a"><b>Pritom Bhowmik</b></p>
+        <p class="v">ScienceOpen Preprints, 2022.</p>
+        <p class="l"><a href="https://www.opastpublishers.com/open-access-articles/machine-learning-in-production-from-experimented-ml-model-to-system.pdf">PDF</a><a href="https://doi.org/10.14293/S2199-1006.1.SOR-.PPKHXND.v1">DOI</a></p>
+      </li>
+      <li>
+        <p class="t">Vulnerability of Neural Networks to Adversarial Attack and Defenses in Computer Vision</p>
+        <p class="a"><b>Pritom Bhowmik</b></p>
+        <p class="v">IEEE Computer Society, Bangladesh Chapter, 2021. Abstract.</p>
+      </li>
+      <li>
+        <p class="t">Research Study on Basic Understanding of Artificial Neural Networks</p>
+        <p class="a"><b>Pritom Bhowmik</b></p>
+        <p class="v">Global Journal of Computer Science and Technology: D, 19(4), pp. 5–7, 2019.</p>
+        <p class="l"><a href="https://globaljournals.org/GJCST_Volume19/E-Journal_GJCST_(D)_Vol_19_Issue_4.pdf">PDF</a><a href="https://computerresearch.org/index.php/computer/article/view/1885">Paper</a></p>
       </li>
     </ul>
-  </div>
-</section>
+  </section>
 
-</main>
+  <section class="tab" id="experience">
+    <h1>Research Experience</h1>
+    <div class="entry">
+      <div class="when">Sep 2025 – Present</div>
+      <div class="what">
+        <h3>Researcher, Memory Security in LLM Agent Systems</h3>
+        <p class="org">In collaboration with Dr. Hao Liu, Montclair State University · Remote</p>
+        <ul>
+          <li>Measured what four memory-poisoning defenses cost on benign traffic in 90 replicated runs: no detectable accuracy loss, yet a read-time reranker withheld memory from 14.9% of questions, and a blind audit found 48 of 50 sampled drops unjustified.</li>
+          <li>Traced two-thirds of the 4.4-point defense cost reported in the paper’s first version to a model swap, using a 45-run same-model baseline.</li>
+          <li>Designed Outcome-Bound Trust. Across three LLM buyers it cut loss from lying agents by 82 to 98% at a 4 to 6% cost to honest trade; its loss bound is proved and model-checked in TLA+.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Jan 2024 – May 2025</div>
+      <div class="what">
+        <h3>Graduate Researcher, Data Science Lab</h3>
+        <p class="org">Montclair State University (Advisor: Dr. Hao Liu) · Montclair, NJ</p>
+        <ul>
+          <li>Built a six-agent RAG system for pharmaceutical supply-chain queries, with hybrid BM25 and FAISS retrieval over 15+ databases. Retrieval accuracy rose from 72% to 97% and latency fell from 3.2 minutes to 12 seconds.</li>
+          <li>Designed its query router, which classifies each query as factual, analytical, or hybrid and sends it to specialized agents.</li>
+        </ul>
+      </div>
+    </div>
 
-<footer>
-  <div class="wrap">
-    <span>© Pritom Bhowmik · <a href="mailto:bhowmik01dev@gmail.com">bhowmik01dev@gmail.com</a></span>
-    <span>Last updated: October 2026</span>
-  </div>
-</footer>
+    <h2 id="education">Education</h2>
+    <div class="entry">
+      <div class="when">May 2025</div>
+      <div class="what">
+        <h3>M.S., Data Science</h3>
+        <p class="org">Montclair State University · Montclair, NJ</p>
+        <p>GPA 3.97 / 4.00 · Alpha Epsilon Lambda Honor Society<br>Focus: multi-agent retrieval architectures and tool calling</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">Jul 2020</div>
+      <div class="what">
+        <h3>B.Tech., Computer Science</h3>
+        <p class="org">Institute of Engineering and Management · Kolkata, India</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="tab" id="teaching">
+    <h1>Teaching</h1>
+    <div class="entry">
+      <div class="when">Sep 2025 – Jul 2026</div>
+      <div class="what">
+        <h3>Adjunct Instructor, Computer Science</h3>
+        <p class="org">Monroe University · New Rochelle, NY</p>
+        <ul>
+          <li>Taught undergraduate and graduate courses: Programming Logic, Python, Database Systems, and Data Science.</li>
+          <li>Designed Python, C++, and SQL lab curricula for 100+ students per semester, and mentored undergraduate and graduate students.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <span>© 2026 Pritom Bhowmik.</span>
+    <span class="r">Last updated November 2026
+      <button class="theme" type="button" aria-label="Toggle dark mode">
+        <svg class="i moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </span>
+  </footer>
+</div>
+
+</div>
 <script>
-(() => {
-  const c = document.querySelector('.net'); if (!c || !c.getContext) return;
-  const ctx = c.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LINK = 140, stops = [[13,148,136],[37,99,235],[124,58,237]];
-  const inText = x => { const half = Math.min(W, 900) / 2, d = Math.abs(x - W / 2); return d < half - 40 ? 1 : d > half + 120 ? 0 : (half + 120 - d) / 160; };
-  const fade = x => 1 - .65 * inText(x);
-  let W = 0, H = 0, nodes = [], pulses = [], mouse = { x: -1e4, y: -1e4 }, run = true, raf = 0;
-  const col = (px, a) => {
-    const t = Math.max(0, Math.min(1, px / W)), i = t < .5 ? 0 : 1, k = t < .5 ? t / .5 : (t - .5) / .5;
-    const [a1, b1] = [stops[i], stops[i + 1]];
-    return `rgba(${a1.map((v, j) => Math.round(v + (b1[j] - v) * k)).join(',')},${a})`;
-  };
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.max(20, Math.min(70, Math.round(W * H / 14000)));
-    nodes = [];
-    while (nodes.length < n) {
-      const x = Math.random() * W;
-      if (inText(x) > .5 && Math.random() < .7) continue;
-      nodes.push({
-      x, y: Math.random() * H,
-      vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3,
-      r: Math.random() * 1.6 + 1.1, ph: Math.random() * 6.28
-      });
-    }
-    pulses = [];
-  }
-  function frame(time) {
-    ctx.clearRect(0, 0, W, H);
-    const edges = [];
-    for (const p of nodes) {
-      if (!still) { p.x += p.vx; p.y += p.vy; }
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-    }
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-        if (d > LINK) continue;
-        const mx = (a.x + b.x) / 2 - mouse.x, my = (a.y + b.y) / 2 - mouse.y;
-        const near = Math.max(0, 1 - Math.hypot(mx, my) / 180);
-        const mxp = (a.x + b.x) / 2;
-        ctx.strokeStyle = col(mxp, (1 - d / LINK) * (.16 + near * .3) * fade(mxp));
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        edges.push([a, b]);
-      }
-    }
-    if (!still && edges.length && Math.random() < .09 && pulses.length < 10) {
-      const [a, b] = edges[(Math.random() * edges.length) | 0];
-      pulses.push(Math.random() < .5 ? { a, b, t: 0 } : { a: b, b: a, t: 0 });
-    }
-    pulses = pulses.filter(q => {
-      q.t += .018;
-      if (q.t >= 1 || Math.hypot(q.a.x - q.b.x, q.a.y - q.b.y) > LINK) return false;
-      const x = q.a.x + (q.b.x - q.a.x) * q.t, y = q.a.y + (q.b.y - q.a.y) * q.t;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 7);
-      g.addColorStop(0, col(x, .85 * fade(x))); g.addColorStop(1, col(x, 0));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.28); ctx.fill();
-      return true;
-    });
-    for (const p of nodes) {
-      const glow = .45 + .25 * Math.sin((time || 0) / 900 + p.ph);
-      ctx.fillStyle = col(p.x, glow * fade(p.x));
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
-    }
-    if (run && !still) raf = requestAnimationFrame(frame);
-  }
-  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -1e4; });
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); if (still) frame(0); }, 150); });
-  size(); frame(0);
-})();
+document.querySelector('.theme').addEventListener('click', function () {
+  var r = document.documentElement;
+  var dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
+});
 </script>
 </body>
 </html>
